@@ -1,8 +1,10 @@
 name: Cleanup old Actions artifacts
 
 on:
-  schedule:
-    - cron: '17 */6 * * *'
+  workflow_run:
+    workflows:
+      - 'Android Build'
+    types: [completed]
   workflow_dispatch:
     inputs:
       keep_runs:
